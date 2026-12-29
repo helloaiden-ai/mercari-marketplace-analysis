@@ -1,0 +1,121 @@
+model,fold,actual,predicted,n
+Majority,1,Postcard,Postcard,18
+Majority,1,Badge,Postcard,9
+Majority,1,Coaster,Postcard,8
+Majority,1,Art board,Postcard,15
+Majority,1,Holder,Postcard,4
+Majority,1,10 cm plush,Postcard,1
+Word TF-IDF,1,Postcard,Postcard,16
+Word TF-IDF,1,Postcard,Badge,2
+Word TF-IDF,1,Badge,Badge,8
+Word TF-IDF,1,Badge,10 cm plush,1
+Word TF-IDF,1,Coaster,Postcard,1
+Word TF-IDF,1,Coaster,Coaster,7
+Word TF-IDF,1,Art board,Badge,1
+Word TF-IDF,1,Art board,Art board,14
+Word TF-IDF,1,Holder,Postcard,1
+Word TF-IDF,1,Holder,Holder,3
+Word TF-IDF,1,10 cm plush,10 cm plush,1
+Character TF-IDF,1,Postcard,Postcard,18
+Character TF-IDF,1,Badge,Badge,8
+Character TF-IDF,1,Badge,10 cm plush,1
+Character TF-IDF,1,Coaster,Postcard,1
+Character TF-IDF,1,Coaster,Coaster,7
+Character TF-IDF,1,Art board,Badge,1
+Character TF-IDF,1,Art board,Art board,14
+Character TF-IDF,1,Holder,Holder,4
+Character TF-IDF,1,10 cm plush,10 cm plush,1
+Majority,2,Postcard,Postcard,26
+Majority,2,Badge,Postcard,6
+Majority,2,Coaster,Postcard,8
+Majority,2,Art board,Postcard,7
+Majority,2,Holder,Postcard,4
+Majority,2,10 cm plush,Postcard,4
+Word TF-IDF,2,Postcard,Postcard,25
+Word TF-IDF,2,Postcard,Holder,1
+Word TF-IDF,2,Badge,Postcard,1
+Word TF-IDF,2,Badge,Badge,4
+Word TF-IDF,2,Badge,Art board,1
+Word TF-IDF,2,Coaster,Postcard,3
+Word TF-IDF,2,Coaster,Coaster,5
+Word TF-IDF,2,Art board,Art board,7
+Word TF-IDF,2,Holder,Holder,4
+Word TF-IDF,2,10 cm plush,10 cm plush,4
+Character TF-IDF,2,Postcard,Postcard,26
+Character TF-IDF,2,Badge,Postcard,1
+Character TF-IDF,2,Badge,Badge,4
+Character TF-IDF,2,Badge,Art board,1
+Character TF-IDF,2,Coaster,Postcard,2
+Character TF-IDF,2,Coaster,Coaster,6
+Character TF-IDF,2,Art board,Art board,7
+Character TF-IDF,2,Holder,Holder,4
+Character TF-IDF,2,10 cm plush,10 cm plush,4
+Majority,3,Postcard,Postcard,29
+Majority,3,Badge,Postcard,10
+Majority,3,Coaster,Postcard,7
+Majority,3,Art board,Postcard,1
+Majority,3,Holder,Postcard,7
+Majority,3,10 cm plush,Postcard,1
+Word TF-IDF,3,Postcard,Postcard,28
+Word TF-IDF,3,Postcard,Coaster,1
+Word TF-IDF,3,Badge,Postcard,1
+Word TF-IDF,3,Badge,Badge,9
+Word TF-IDF,3,Coaster,Postcard,1
+Word TF-IDF,3,Coaster,Coaster,6
+Word TF-IDF,3,Art board,Art board,1
+Word TF-IDF,3,Holder,Postcard,2
+Word TF-IDF,3,Holder,Badge,3
+Word TF-IDF,3,Holder,Holder,2
+Word TF-IDF,3,10 cm plush,10 cm plush,1
+Character TF-IDF,3,Postcard,Postcard,29
+Character TF-IDF,3,Badge,Badge,10
+Character TF-IDF,3,Coaster,Postcard,1
+Character TF-IDF,3,Coaster,Coaster,6
+Character TF-IDF,3,Art board,Art board,1
+Character TF-IDF,3,Holder,Holder,7
+Character TF-IDF,3,10 cm plush,10 cm plush,1
+Majority,4,Postcard,Postcard,22
+Majority,4,Badge,Postcard,11
+Majority,4,Coaster,Postcard,5
+Majority,4,Art board,Postcard,5
+Majority,4,Holder,Postcard,5
+Majority,4,10 cm plush,Postcard,6
+Word TF-IDF,4,Postcard,Postcard,22
+Word TF-IDF,4,Badge,Postcard,4
+Word TF-IDF,4,Badge,Badge,7
+Word TF-IDF,4,Coaster,Coaster,5
+Word TF-IDF,4,Art board,Art board,5
+Word TF-IDF,4,Holder,Postcard,1
+Word TF-IDF,4,Holder,Holder,4
+Word TF-IDF,4,10 cm plush,10 cm plush,6
+Character TF-IDF,4,Postcard,Postcard,22
+Character TF-IDF,4,Badge,Postcard,1
+Character TF-IDF,4,Badge,Badge,10
+Character TF-IDF,4,Coaster,Coaster,5
+Character TF-IDF,4,Art board,Art board,5
+Character TF-IDF,4,Holder,Holder,5
+Character TF-IDF,4,10 cm plush,10 cm plush,6
+Majority,5,Postcard,Postcard,23
+Majority,5,Badge,Postcard,11
+Majority,5,Coaster,Postcard,8
+Majority,5,Art board,Postcard,3
+Majority,5,Holder,Postcard,5
+Majority,5,10 cm plush,Postcard,4
+Word TF-IDF,5,Postcard,Postcard,18
+Word TF-IDF,5,Postcard,Badge,3
+Word TF-IDF,5,Postcard,Coaster,2
+Word TF-IDF,5,Badge,Postcard,3
+Word TF-IDF,5,Badge,Badge,8
+Word TF-IDF,5,Coaster,Postcard,4
+Word TF-IDF,5,Coaster,Coaster,4
+Word TF-IDF,5,Art board,Art board,3
+Word TF-IDF,5,Holder,Postcard,1
+Word TF-IDF,5,Holder,Holder,4
+Word TF-IDF,5,10 cm plush,10 cm plush,4
+Character TF-IDF,5,Postcard,Postcard,23
+Character TF-IDF,5,Badge,Badge,11
+Character TF-IDF,5,Coaster,Postcard,1
+Character TF-IDF,5,Coaster,Coaster,7
+Character TF-IDF,5,Art board,Art board,3
+Character TF-IDF,5,Holder,Holder,5
+Character TF-IDF,5,10 cm plush,10 cm plush,4

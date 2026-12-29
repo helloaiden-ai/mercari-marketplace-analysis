@@ -1,0 +1,17 @@
+{
+  "labelled": 303,
+  "unlabelled": 9185,
+  "assigned": 4184,
+  "no_matching_terms": 1121,
+  "postcards": 1121,
+  "evaluated": 273,
+  "groups": 201,
+  "classes": [
+    "Postcard",
+    "Badge",
+    "Coaster",
+    "Art board",
+    "Holder",
+    "10 cm plush"
+  ]
+}

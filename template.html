@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercari Japan · Marketplace operations</title>
+<style>
+:root {--ink:#172832;--dim:#50606a;--line:#d6dcd8;--accent:#a53d2a;--tint:#f7e8df}
+*{box-sizing:border-box}
+body{margin:0 auto;background:#faf9f5;color:var(--ink);font:17px/1.53 "Segoe UI",Arial,sans-serif}
+main{width:min(1090px,91vw);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:27px 0 17px;border-bottom:1px solid var(--ink)}
+strong,th{font-weight:650}
+.tag,small,footer,select{font-size:14px}
+.tag{color:var(--accent);font-weight:700;letter-spacing:1.55px;text-transform:uppercase}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.09;letter-spacing:-.032em}
+h1{font-size:clamp(35px,5vw,62px);max-width:950px;margin:37px 0 18px}
+.lead{max-width:860px;font-size:clamp(18px,2vw,22px);margin:0 0 36px;color:#374850}
+h2{font-size:clamp(26px,3vw,34px);margin:0}
+h3{font-size:1em;margin:0 0 10px}
+section{margin:0 0 35px}
+article{border-top:4px solid var(--accent);background:white;box-shadow:0 1px 5px #1c272c10;padding:clamp(16px,3vw,34px)}
+select{color:var(--ink);background:#fff;font-family:inherit;font-weight:600;max-width:100%;padding:9px 23px 9px 10px;border:1px solid #808a8c;border-radius:4px}
+label{max-width:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.notes,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:24px}
+.notes p,.pair p,small,footer{margin:0;color:var(--dim)}
+.metric{font-variant-numeric:tabular-nums;padding:22px 0 14px;border-top:1px solid var(--line)}
+.metric .big{font-size:clamp(36px,4vw,47px);color:var(--accent);margin-bottom:15px}
+.bar{margin:12px 0 10px;height:13px;border-radius:3px;background:#e8edea;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+table{width:100%;margin:18px 0 12px;border-collapse:collapse;font:15px/1.35 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+td,th{padding:10px 7px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+thead{color:var(--dim)}
+figure{margin:17px 0 0}
+svg{display:block;width:100%;height:auto}
+.callout{padding:14px 18px;background:var(--tint);margin:12px 0 0}
+footer{padding:19px 0 35px;border-top:1px solid var(--line)}
+small{display:block;margin-top:11px}
+#extra{margin:23px 0 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 9px}
+@media(max-width:610px){
+ body{font-size:16px}header{padding-top:18px}.tag{font-size:12px}
+ .pair,.notes{grid-template-columns:1fr;gap:14px}.metric{padding:15px 0 3px}
+ article{padding:16px 13px}.lead{margin-bottom:24px}h1{margin-top:24px}
+ table{font-size:13px}td,th{padding:9px 3px;overflow-wrap:normal}
+}
+@media(max-width:360px){table{font-size:12px}td,th{padding:9px 2px}}
+</style>
+</head>
+<body><main>
+<header><strong>Mercari Japan</strong><span class="tag">Marketplace operations</span></header>
+<h1>How concentrated is the supply of active listings?</h1><p class="lead">Ten sellers accounted for 44.3% of active character merchandise listings with a known seller ID. The corresponding share was 5.1% for puzzles.</p>
+<section><article>
+<div class="row"><h2>Compare seller concentration</h2><label><span id="label"></span><select id="choice"></select></label></div>
+<div id="view" aria-live="polite"></div><div id="extra"></div><noscript>Open README.md for the static results.</noscript>
+</article></section>
+<section class="notes"><div><h3>What I would test next</h3><p>The two searches used different retrieval rules. Check whether the concentration persists under matched sampling before relying on a few sellers for supply.</p></div><div><h3>Scope and limits</h3><p>Price and status are snapshots. An active listing is an offer, and a sold status gives no time to sale.</p></div></section>
+<footer><span>Marketplace operations &nbsp; / &nbsp; Mercari Japan</span><span>Methods and data definitions are in the repository README.</span></footer>
+</main><script>
+"use strict";
+const d=@@DATA@@;
+const view=document.querySelector('#view'), extra=document.querySelector('#extra'), select=document.querySelector('#choice');
+const pct=x=>(100*x).toFixed(1)+'%', num=x=>x.toLocaleString('en-US');
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i?'<td>'+v+'</td>':'<th scope="row">'+v+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+const metric=(label,number,fraction,caption)=>'<div class="metric"><h3>'+label+'</h3><div class="big">'+number+'</div><div class="bar"><i style="width:'+Math.min(100,Math.max(0,100*fraction))+'%"></i></div><p>'+caption+'</p></div>';
+function choose(label, choices, initial, render){
+ document.querySelector('#label').textContent=label;
+ for(const option of choices)select.add(new Option(option,option));
+ select.value=initial;
+ select.addEventListener('change',()=>render(select.value));
+ render(initial);
+}
+choose('Seller rank',Object.keys(d.concentration).map(n=>'Top '+n),'Top 10',s=>{
+ const data=d.concentration[s.split(' ')[1]];
+ view.innerHTML='<div class="pair">'+Object.values(data).map(r=>metric(r.sample,pct(r.share),r.share,
+  num(r.top_listings)+' of '+num(r.identified_listings)+' listings across '+num(r.identified_sellers)+' identified sellers.')).join('')+'</div>'+
+ '<small>Active listings only. The calculation excludes seller ID zero and ranks sellers separately in each sample.</small>';
+});
+extra.innerHTML='<h3>Inventory after deduplication</h3>'+table(['Sample','Unique IDs','Active','Median ask'],Object.entries(d.inventory).map(([k,r])=>[k,num(r.unique_ids),num(r.active),'¥'+num(r.price_jpy['0.5'])]))+
+'<small>Median asking prices include active offers with unknown sellers. The concentration calculation excludes them.</small>'+
+'<p class="callout">All 1,121 historical predictions without a matching training term received the postcard label. A separate six-class test compared word and character features.</p>'+
+table(['Model','Macro F1','Accuracy'],['Majority','Word TF-IDF','Character TF-IDF'].map(k=>[k,d.validation[k].macro_f1.toFixed(3),pct(d.validation[k].accuracy)]))+
+'<small>Five grouped folds · 273 labelled titles · 201 normalised title groups. These scores do not estimate accuracy on unlabelled listings.</small>';
+</script></body></html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" font-family="Segoe UI,Arial,sans-serif" fill="#192d36" role="img">
+<title>How much stock do the top ten sellers offer?</title><rect width="100%" height="100%" fill="#f9f8f3"/>
+<path fill="#a53d2a" d="M0 0H1040V6H0Z"/>
+<text x="37" y="58" font-family="Georgia,serif" font-size="32">How much stock do the top ten sellers offer?</text>
+<text x="38" y="95" font-size="20" fill="#51616b">Share of active listings with an identifiable seller</text>
+<text x="38" y="161" font-size="21">Merchandise</text>
+<rect x="270" y="143" width="415" height="22" rx="3" fill="#e2e6e5"/>
+<rect x="270" y="143" width="183.67" height="22" rx="3" fill="#a53d2a"/>
+<text x="796" y="162" text-anchor="end" font-size="25" font-weight="600">44.3%</text>
+<text x="997" y="161" text-anchor="end" font-size="19" fill="#51616b">1,827 of 4,128</text>
+<text x="38" y="231" font-size="21">Puzzles</text>
+<rect x="270" y="213" width="415" height="22" rx="3" fill="#e2e6e5"/>
+<rect x="270" y="213" width="21.04" height="22" rx="3" fill="#496471"/>
+<text x="796" y="232" text-anchor="end" font-size="25" font-weight="600">5.1%</text>
+<text x="997" y="231" text-anchor="end" font-size="19" fill="#51616b">494 of 9,746</text>
+<text x="38" y="303" font-size="18" fill="#51616b">Each sample ranks its sellers independently. Unknown seller IDs are excluded.</text>
+</svg>

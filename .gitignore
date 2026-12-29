@@ -1,0 +1,23 @@
+# Permit only the curated public datasets.
+*.csv
+*.json
+!data/*.csv
+!data/*.json
+*.xls*
+*.zip
+*.parquet
+*.sqlite*
+*.db
+*.log
+*.env
+.env*
+*.pem
+private/
+raw/
+work/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
